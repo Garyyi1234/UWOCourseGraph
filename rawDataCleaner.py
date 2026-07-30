@@ -10,7 +10,7 @@ def main():
             
             # Extraction Logic
             line_iter = iter(lines)
-            prev_line_type = 4       #1,2,3,4,5 correspond to title, description, antireq, extra info, and prereq
+            prev_line_type = 5       #1,2,3,4,5 correspond to title, description, antireq, extra info, and prereq
             
 
             for line in line_iter:                  # iterates lines
