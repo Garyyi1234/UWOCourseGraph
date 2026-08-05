@@ -1,1 +1,4 @@
 *.txt
+!AllCourseIDs.txt
+CourseIDCleaner.py
+createRaw.bat

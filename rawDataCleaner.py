@@ -1,6 +1,6 @@
 def main():
-    input_file = "EconCourses_Raw.txt"
-    output_file = "EconCourses_List.txt"
+    input_file = "ADS_Raw.txt"
+    output_file = "ADSCourses_List.txt"
     
     try:
         with open(input_file, 'r', encoding='utf-8') as infile:

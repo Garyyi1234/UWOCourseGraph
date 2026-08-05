@@ -23,9 +23,44 @@ public class Course
         return subject;
     }
 
-    public Course[] getPrereqs()
-    {
+    public String getCourseTitle() {
+        return courseTitle;
+    }
+    
+    public String getCourseDescription() {
+        return courseDescription;
+    }
+    
+    public String getExtraInfo() {
+        return extraInfo;
+    }
+    
+    public Course[] getPreReqs() {
         return preReqs;
+    }
+    
+    public Course[] getAntiReqs() {
+        return antiReqs;
+    }
+
+    public void setCourseTitle(String courseTitle) {
+        this.courseTitle = courseTitle;
+    }
+    
+    public void setCourseDescription(String courseDescription) {
+        this.courseDescription = courseDescription;
+    }
+    
+    public void setExtraInfo(String extraInfo) {
+        this.extraInfo = extraInfo;
+    }
+    
+    public void setPreReqs(Course[] preReqs) {
+        this.preReqs = preReqs;
+    }
+    
+    public void setAntiReqs(Course[] antiReqs) {
+        this.antiReqs = antiReqs;
     }
 
     public boolean equals(Course o)
