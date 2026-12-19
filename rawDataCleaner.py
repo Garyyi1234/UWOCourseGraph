@@ -1,6 +1,8 @@
-def main():
-    input_file = "ADS_Raw.txt"
-    output_file = "ADSCourses_List.txt"
+import os
+
+def clean_course_data(course_id):
+    input_file = f"coursesRaw/{course_id}Courses_Raw.txt"
+    output_file = f"courseLists/{course_id}Courses_List.txt"
     
     try:
         with open(input_file, 'r', encoding='utf-8') as infile:
@@ -35,11 +37,13 @@ def main():
                     outfile.write(line + "\n")
                     prev_line_type = 4
 
-                if "REQUISITES:" in line and prev_line_type != 5:           # prereqs line
+                if "REQUISITES:" in line and prev_line_type != 5:           # prereqs line & previous line was not prereqs
                     outfile.write(line)
                     outfile.write("\n\n")           #end of course info
                     prev_line_type = 5
-                
+            
+            if prev_line_type != 5:
+                outfile.write("Prerequisites(s): None\n\n")
 
 
                 """
@@ -70,5 +74,19 @@ def main():
     except FileNotFoundError:
         print(f"Error: Could not find {input_file}.")
 
+def main():
+    os.makedirs('courseLists', exist_ok=True)
+    
+    try:
+        with open('allCourseIDs.txt', 'r', encoding='utf-8') as id_file:
+            for line in id_file:
+                course_id = line.strip()
+                if course_id:
+                    clean_course_data(course_id)
+    except FileNotFoundError:
+        print("Error: Could not find allCourseIDs.txt.")
+
 if __name__ == "__main__":
     main()
+
+
